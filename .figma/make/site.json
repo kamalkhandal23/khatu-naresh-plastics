@@ -1,0 +1,10 @@
+{
+  "description": "Showcases recycled PP and HDPE materials, manufacturing capabilities, and sustainability practices while helping industrial buyers and partners submit business enquiries.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
