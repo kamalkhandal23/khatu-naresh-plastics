@@ -1,12 +1,12 @@
 # Sri Khatu Naresh Plastics LLP
 
-Corporate and B2B catalogue site running on React, TypeScript, Next.js App Router and Tailwind CSS. Figma Make provisioned Next.js/Payload for the server endpoint; the public pages are statically generated, and the site does not use Payload to store enquiries or expose a customer account. Manufacturing and material imagery is representative, not photography of the company's site or a promise of a specific grade.
+Corporate and B2B catalogue site running on React, TypeScript, Next.js App Router and Tailwind CSS. The public pages are statically generated, and enquiry submissions are delivered by a server-side email endpoint rather than stored in a website database. Manufacturing and material imagery is representative, not photography of the company's site or a promise of a specific grade.
 
 ## Enquiry delivery
 
 The public site works without email credentials. The online submit button stays disabled when the server reports that email is not configured, and the official mail link remains usable.
 
-To enable online sending, verify a sending domain in Resend and configure these **server-only** environment variables in Figma Make or your deployment environment:
+To enable online sending, verify a sending domain in Resend and configure these **server-only** environment variables in your deployment environment. The variable names are listed in `.env.example`.
 
 - `RESEND_API_KEY` — sending access, scoped to the verified sending domain.
 - `ENQUIRY_FROM_EMAIL` — verified sender address.
@@ -15,9 +15,9 @@ The API sends only to `info@srikhatunareshplastics.in` and uses the submitter's 
 
 ## Build and deployment
 
-Use the Node and pnpm versions specified in `.mise.toml`. Install with `pnpm install --frozen-lockfile`. Verify types with `pnpm exec tsc --noEmit` and use `figma make verify-deploy` in an activated Make environment.
+Use the Node and pnpm versions specified in `.mise.toml`. Install with `pnpm install --frozen-lockfile`, verify types with `pnpm exec tsc --noEmit`, and build with `pnpm run build`.
 
-Use the connected Make publishing workflow, or on Vercel select the Next.js preset and `pnpm build` with the managed template's required platform environment available. Do not copy local secrets or replace the connected environment with dummy values. App Router handles direct route refreshes without SPA rewrites. Check the public route table, sitemap, 404, mobile navigation, material controls, reduced-motion fallback and email endpoint before attaching the official domain. No DNS or existing mail settings are changed by this repository.
+Deploy independently on Vercel with the Next.js preset and `pnpm run build`; no Figma or Payload environment is required. Add the optional Resend variables in Vercel to enable online enquiries. App Router handles direct route refreshes without SPA rewrites. Check the public route table, sitemap, 404, mobile navigation, material controls, reduced-motion fallback and email endpoint before attaching the official domain. No DNS or existing mail settings are changed by this repository.
 
 Company review of legal copy and representative asset use is required before publication.
 
